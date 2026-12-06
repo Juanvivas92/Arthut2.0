@@ -1,0 +1,31 @@
+<div class="space-y-4 sm:space-y-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
+            <div>
+                <p class="text-[10px] sm:text-xs font-semibold uppercase text-slate-400">Ventas Totales</p>
+                <h3 id="dash-val-ventas" class="text-lg sm:text-xl font-bold text-slate-800 mt-1">$0.00</h3>
+                <p id="dash-val-ventas-bs" class="text-[10px] text-slate-500">Bs. 0,00</p>
+            </div>
+            <div class="bg-emerald-100 text-emerald-600 p-2.5 sm:p-3 rounded-xl text-base sm:text-lg"><i class="fa-solid fa-dollar-sign"></i></div>
+        </div>
+        <div class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
+            <div>
+                <p class="text-[10px] sm:text-xs font-semibold uppercase text-slate-400">Ganancia Neta Est.</p>
+                <h3 id="dash-val-ganancia" class="text-lg sm:text-xl font-bold text-indigo-600 mt-1">$0.00</h3>
+                <p id="dash-val-ganancia-bs" class="text-[10px] text-slate-500">Bs. 0,00</p>
+            </div>
+            <div class="bg-indigo-100 text-indigo-600 p-2.5 sm:p-3 rounded-xl text-base sm:text-lg"><i class="fa-solid fa-chart-line"></i></div>
+        </div>
+        <div class="bg-white p-4 sm:p-5 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
+            <div>
+                <p class="text-[10px] sm:text-xs font-semibold uppercase text-slate-400">Stock Bajo</p>
+                <h3 id="dash-stock-bajo" class="text-xl sm:text-2xl font-bold text-rose-600 mt-1">0</h3>
+            </div>
+            <div class="bg-rose-100 text-rose-600 p-2.5 sm:p-3 rounded-xl text-base sm:text-lg"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        </div>
+    </div>
+    <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200">
+        <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-3"><i class="fa-solid fa-triangle-exclamation text-rose-500 mr-2"></i> Productos con Stock Bajo (< 5 unidades)</h3>
+        <div id="stock-alert-container" class="space-y-2"><p class="text-xs sm:text-sm text-slate-500">No hay alertas de stock bajo.</p></div>
+    </div>
+</div>

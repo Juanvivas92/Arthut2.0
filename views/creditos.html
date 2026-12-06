@@ -1,0 +1,28 @@
+<div class="space-y-4 sm:space-y-6">
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
+        <div class="border-b pb-3">
+            <h3 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-file-invoice-dollar text-blue-600 mr-2"></i> Estado de Cuenta - Cuentas por Cobrar (CxC) y por Pagar (CxP) ($)</h3>
+            <p class="text-xs text-slate-500">Saldos pendientes expresados en dólares</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-3">
+                <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-users text-purple-600 mr-1"></i> Deudas de Clientes (CxC)</h4>
+                <div class="overflow-x-auto border rounded-xl">
+                    <table class="w-full text-left border-collapse min-w-[300px]">
+                        <thead><tr class="bg-slate-100 text-slate-600 text-xs uppercase font-semibold border-b"><th class="p-3">Cliente</th><th class="p-3 text-right">Saldo Pendiente ($)</th></tr></thead>
+                        <tbody id="cxc-table-body" class="text-sm divide-y"><tr><td colspan="2" class="p-3 text-center text-slate-400">Sin deudas registradas.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="space-y-3">
+                <h4 class="font-bold text-slate-700 text-sm"><i class="fa-solid fa-truck-field text-amber-600 mr-1"></i> Deudas a Proveedores (CxP)</h4>
+                <div class="overflow-x-auto border rounded-xl">
+                    <table class="w-full text-left border-collapse min-w-[300px]">
+                        <thead><tr class="bg-slate-100 text-slate-600 text-xs uppercase font-semibold border-b"><th class="p-3">Proveedor</th><th class="p-3 text-right">Saldo Pendiente ($)</th></tr></thead>
+                        <tbody id="cxp-table-body" class="text-sm divide-y"><tr><td colspan="2" class="p-3 text-center text-slate-400">Sin deudas registradas.</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

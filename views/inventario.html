@@ -1,0 +1,61 @@
+<div class="space-y-4 sm:space-y-6">
+    <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200">
+        <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-4">Registrar Nuevo Producto</h3>
+        <form id="form-item" onsubmit="addInventoryItem(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Código / SKU</label><input type="text" id="inv-code" required placeholder="ART-001" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Descripción</label><input type="text" id="inv-desc" required placeholder="Nombre" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Categoría</label><input type="text" id="inv-cat" required placeholder="Rubro" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Stock Inicial</label><input type="number" id="inv-stock" required min="0" value="10" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Costo ($)</label><input type="number" step="0.01" id="inv-cost" required min="0" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Precio Venta ($)</label><input type="number" step="0.01" id="inv-price" required min="0" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Proveedor</label><select id="inv-prov" class="w-full border rounded-lg p-2 text-sm outline-none bg-white"><option value="">-- Seleccione --</option></select></div>
+            <div class="flex items-end"><button type="submit" class="w-full bg-slate-900 text-white font-medium py-2.5 rounded-lg text-sm">Guardar</button></div>
+        </form>
+    </div>
+    
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-3 sm:p-4 border-b flex justify-between items-center">
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base">Inventario General</h3>
+            <button onclick="exportInventoryCSV()" class="text-xs bg-slate-100 px-3 py-1.5 rounded-lg font-medium"><i class="fa-solid fa-download mr-1"></i> Exportar CSV</button>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[650px]">
+                <thead>
+                    <tr class="bg-slate-50 text-slate-600 text-xs uppercase font-semibold border-b">
+                        <th class="p-3">Código</th>
+                        <th class="p-3">Descripción</th>
+                        <th class="p-3">Stock</th>
+                        <th class="p-3 text-right">Costo</th>
+                        <th class="p-3 text-right">Precio</th>
+                        <th class="p-3 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-table-body" class="text-sm divide-y"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE EDICIÓN DE PRODUCTO -->
+<div id="modal-editar-producto" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white p-6 rounded-2xl max-w-md w-full space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b pb-3">
+            <h3 class="font-bold text-slate-800 text-lg"><i class="fa-solid fa-pen-to-square text-indigo-600 mr-2"></i> Editar Producto</h3>
+            <button onclick="cerrarModalEditar()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+        </div>
+        <form id="form-editar-item" onsubmit="guardarEdicionProducto(event)" class="space-y-3">
+            <input type="hidden" id="edit-id">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Código / SKU</label><input type="text" id="edit-code" required class="w-full border rounded-lg p-2 text-sm outline-none bg-slate-100" readonly></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Descripción</label><input type="text" id="edit-desc" required class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div class="grid grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Costo ($)</label><input type="number" step="0.01" id="edit-cost" required min="0" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Precio Venta ($)</label><input type="number" step="0.01" id="edit-price" required min="0" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            </div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Stock Actual</label><input type="number" id="edit-stock" required min="0" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div class="flex gap-2 pt-3">
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-xl text-sm transition shadow">Guardar Cambios</button>
+                <button type="button" onclick="cerrarModalEditar()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-800 py-2.5 rounded-xl text-sm transition">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

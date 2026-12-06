@@ -1,0 +1,28 @@
+<div class="space-y-4 sm:space-y-6">
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 space-y-6">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-4 gap-3">
+            <div>
+                <h3 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-cash-register text-emerald-600 mr-2"></i> Cierre de Caja Diario</h3>
+                <p class="text-xs text-slate-500">Resumen y arqueo automático de ingresos en dólares ($)</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <label class="text-xs font-semibold text-slate-600">Fecha:</label>
+                <input type="date" id="cierre-fecha" onchange="renderCierreCaja()" class="border rounded-lg p-2 text-sm outline-none bg-white">
+            </div>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="text-[11px] font-semibold uppercase text-slate-400">Efectivo USD</p><h4 id="cierre-efectivo" class="text-lg font-bold text-emerald-600 mt-1">$0.00</h4></div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="text-[11px] font-semibold uppercase text-slate-400">Pago Móvil</p><h4 id="cierre-pagomovil" class="text-lg font-bold text-blue-600 mt-1">$0.00</h4></div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="text-[11px] font-semibold uppercase text-slate-400">Zelle</p><h4 id="cierre-zelle" class="text-lg font-bold text-indigo-600 mt-1">$0.00</h4></div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="text-[11px] font-semibold uppercase text-slate-400">Punto de Venta</p><h4 id="cierre-punto" class="text-lg font-bold text-purple-600 mt-1">$0.00</h4></div>
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200"><p class="text-[11px] font-semibold uppercase text-slate-400">Crédito CxC</p><h4 id="cierre-credito" class="text-lg font-bold text-amber-600 mt-1">$0.00</h4></div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-xl flex justify-between items-center">
+            <div>
+                <span class="text-xs font-semibold text-emerald-800 uppercase">Total General del Día (Facturado USD)</span>
+                <h3 id="cierre-total-general" class="text-2xl font-bold text-emerald-700">$0.00</h3>
+            </div>
+            <div class="text-right"><span id="cierre-total-bs" class="text-sm font-bold text-slate-700">Bs. 0,00</span></div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="space-y-4 sm:space-y-6">
+    <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex justify-between items-center border-b pb-3">
+            <h3 class="text-base sm:text-lg font-bold text-slate-800"><i class="fa-solid fa-cash-register text-emerald-600 mr-2"></i> Punto de Venta / Facturación Múltiple</h3>
+            <span id="venta-total-general" class="text-lg font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-200">Total: $0.00</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nro. Factura</label><input type="text" id="venta-fact-num" placeholder="FAC-0001" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Cliente</label><select id="sale-client" class="w-full border rounded-lg p-2 text-sm outline-none bg-white"><option value="">-- Seleccione Cliente --</option></select></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Método de Pago</label><select id="sale-payment" class="w-full border rounded-lg p-2 text-sm outline-none bg-white"><option value="Efectivo USD">Efectivo USD</option><option value="Pago Móvil">Pago Móvil</option><option value="Zelle">Zelle</option><option value="Punto de Venta">Punto de Venta</option><option value="Crédito CxC">Crédito CxC</option></select></div>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Buscar / Escanear Producto</label><input type="text" id="venta-search-input" oninput="filtrarProductosVenta()" placeholder="Escribe código o descripción..." class="w-full border rounded-lg p-2 text-sm outline-none bg-white"></div>
+                <div><label class="block text-xs font-semibold text-slate-600 mb-1">Selección Rápida</label><select id="venta-item-select" class="w-full border rounded-lg p-2 text-sm outline-none bg-white"><option value="">-- Seleccionar de la lista --</option></select></div>
+            </div>
+            <div class="flex items-end gap-3 pt-2 border-t">
+                <div class="flex-1"><label class="block text-xs font-semibold text-slate-600 mb-1">Cantidad</label><input type="number" id="venta-item-qty" min="1" value="1" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+                <div class="flex-1"><button type="button" onclick="agregarItemVenta()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-2.5 rounded-lg text-sm"><i class="fa-solid fa-plus mr-1"></i> Agregar a Factura</button></div>
+            </div>
+        </div>
+        <div class="overflow-x-auto border rounded-xl">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead><tr class="bg-slate-100 text-slate-600 text-xs uppercase font-semibold border-b"><th class="p-3">Código</th><th class="p-3">Descripción</th><th class="p-3 text-center">Cant</th><th class="p-3 text-right">Precio U. ($)</th><th class="p-3 text-right">Total ($)</th><th class="p-3 text-center">Acción</th></tr></thead>
+                <tbody id="venta-items-body" class="text-sm divide-y"><tr><td colspan="6" class="p-4 text-center text-slate-400">No hay productos agregados.</td></tr></tbody>
+            </table>
+        </div>
+        <div class="flex justify-end pt-2">
+            <button onclick="procesarVentaMultiple()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm transition shadow"><i class="fa-solid fa-check mr-1"></i> Procesar Venta y Generar Recibo Pro</button>
+        </div>
+    </div>
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-3 sm:p-4 border-b"><h3 class="font-bold text-slate-800">Historial de Ventas</h3></div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[700px]">
+                <thead><tr class="bg-slate-50 text-slate-600 text-xs uppercase font-semibold border-b"><th class="p-3">Factura</th><th class="p-3">Cliente</th><th class="p-3 text-center">Ítems</th><th class="p-3 text-right">Total ($)</th><th class="p-3 text-right text-indigo-600">Ganancia Est. ($)</th><th class="p-3 text-center">Recibo Pro</th></tr></thead>
+                <tbody id="sales-table-body" class="text-sm divide-y"></tbody>
+            </table>
+        </div>
+    </div>
+</div>

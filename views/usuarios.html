@@ -1,0 +1,10 @@
+<div class="space-y-4 sm:space-y-6">
+    <div class="bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-slate-200">
+        <h3 class="text-base sm:text-lg font-bold text-slate-800 mb-4">Registrar Nuevo Usuario / Cajero</h3>
+        <form id="form-reg" onsubmit="registrarUsuario(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nombre de Usuario</label><input type="text" id="reg-user" required placeholder="cajero1" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Contraseña</label><input type="text" id="reg-pass" required placeholder="clave123" class="w-full border rounded-lg p-2 text-sm outline-none"></div>
+            <div class="flex items-end"><button type="submit" class="w-full bg-indigo-600 text-white font-medium py-2.5 rounded-lg text-sm">Crear Usuario</button></div>
+        </form>
+    </div>
+</div>
